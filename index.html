@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelia | Hotel</title>
+  <meta name="description" content="Aurelia is a small, bright hotel with a comfortable double room for two.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232391FF'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFF83F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#hero">Aurelia</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="carousel" aria-roledescription="carousel" aria-label="Photos of Aurelia">
+      <!-- Swipeable and scrollable without JavaScript; script.js adds the controls. -->
+      <ul class="carousel-track" tabindex="0">
+        <li class="carousel-slide" aria-roledescription="slide" aria-label="1 of 4">
+          <img src="images/carousel/beach-pool.jpg" width="1920" height="1280" alt="Infinity pool by the sea with palm trees and blue sun loungers">
+        </li>
+        <li class="carousel-slide" aria-roledescription="slide" aria-label="2 of 4">
+          <img src="images/carousel/hotel-pool.jpg" width="1920" height="1281" alt="White hotel building behind a large pool on a sunny day">
+        </li>
+        <li class="carousel-slide" aria-roledescription="slide" aria-label="3 of 4">
+          <img src="images/carousel/bedroom.jpg" width="1920" height="1280" alt="Wood-panelled bedroom with a large bed and a floor-to-ceiling window">
+        </li>
+        <li class="carousel-slide" aria-roledescription="slide" aria-label="4 of 4">
+          <img class="focus-right" src="images/carousel/arrival.jpg" width="1920" height="1280" alt="Guest with a suitcase arriving in a hotel room">
+        </li>
+      </ul>
+      <button class="carousel-button carousel-prev" type="button" aria-label="Previous photo" hidden>&#10094;</button>
+      <button class="carousel-button carousel-next" type="button" aria-label="Next photo" hidden>&#10095;</button>
+      <div class="carousel-bar" hidden>
+        <div class="carousel-dots"></div>
+        <button class="carousel-toggle" type="button">Pause</button>
+      </div>
+    </section>
+
+    <section id="hero" class="hero">
+      <div class="container">
+        <h1>Welcome to Aurelia</h1>
+        <p>A small, bright hotel where mornings are slow, rooms are quiet and the sun is always part of the view.</p>
+        <a class="button" href="#booking">Book a room</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About us</h2>
+        <p>Aurelia is a family-run hotel close to the old town. We keep things simple: a comfortable room, a good breakfast and people who are happy to help you find your way around.</p>
+        <p>Come for a weekend or stay for a week. Either way, we want you to feel at home.</p>
+      </div>
+    </section>
+
+    <section id="rooms" class="section section-tinted">
+      <div class="container narrow">
+        <h2>Our room</h2>
+        <article class="room-card">
+          <div class="room-art" aria-hidden="true"></div>
+          <div class="room-body">
+            <h3>Double Room</h3>
+            <p>A calm room for 2 people with a queen-size bed, a private bathroom and a window facing the garden.</p>
+            <p class="price"><strong>&euro;90</strong> per night</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="amenities" class="section">
+      <div class="container">
+        <h2>Amenities</h2>
+        <ul class="amenity-list">
+          <li>Free Wi-Fi</li>
+          <li>Breakfast included</li>
+          <li>Garden terrace</li>
+          <li>Air conditioning</li>
+          <li>Free parking</li>
+          <li>24-hour reception</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="booking" class="section section-tinted">
+      <div class="container narrow">
+        <h2>Book a room</h2>
+
+        <noscript>
+          <p class="notice">Online booking is not available yet.</p>
+        </noscript>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="full-name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="guests">Number of guests</label>
+            <select id="guests" name="guests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="check-in">Check-in date</label>
+            <input id="check-in" name="check-in" type="date">
+          </div>
+          <div class="field">
+            <label for="check-out">Check-out date</label>
+            <input id="check-out" name="check-out" type="date">
+          </div>
+          <div class="field field-wide">
+            <label for="room-type">Room type</label>
+            <select id="room-type" name="room-type">
+              <option value="double">Double Room</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="requests">Special requests (optional)</label>
+            <textarea id="requests" name="requests" rows="4"></textarea>
+          </div>
+          <div class="field-wide">
+            <!-- Disabled until script.js runs, so nothing is submitted without JavaScript. -->
+            <button class="button" type="submit" disabled>Send request</button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <h2>Contact</h2>
+      <address>
+        <p>Aurelia Hotel<br>12 Sunflower Street<br>1000 Sample City</p>
+        <p>Phone: <a href="tel:+15550100123">+1 555 0100 123</a><br>
+           Email: <a href="mailto:hello@aurelia.example">hello@aurelia.example</a></p>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>

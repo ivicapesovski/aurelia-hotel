@@ -1,0 +1,460 @@
+:root {
+  --blue: #2391ff;
+  --yellow: #fff83f;
+  --gold: #ffcd54;
+  --pink: #f70063;
+  --white: #ffffff;
+  --navy: #0f1f3d;
+  --header-offset: 9rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--white);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+section,
+footer {
+  scroll-margin-top: var(--header-offset);
+}
+
+.container {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.narrow {
+  max-width: 48rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -5rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--yellow);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 4px solid var(--gold);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+}
+
+.carousel [hidden] {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background: var(--navy);
+}
+
+.carousel-track:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--yellow);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  height: clamp(14rem, 65vh, 38rem);
+  scroll-snap-align: start;
+  color: var(--white);
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keeps the subject in view when the photo is cropped on narrow screens. */
+.carousel-slide img.focus-right {
+  object-position: 70% center;
+}
+
+.carousel-button,
+.carousel-toggle,
+.carousel-dot {
+  border: 0;
+  cursor: pointer;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--navy);
+  font-size: 1.1rem;
+  transform: translateY(-50%);
+}
+
+.carousel-prev {
+  left: 0.75rem;
+}
+
+.carousel-next {
+  right: 0.75rem;
+}
+
+.carousel-bar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 31, 61, 0.75);
+  transform: translateX(-50%);
+}
+
+.carousel-dots {
+  display: flex;
+}
+
+/* The button is a comfortable tap target; the visible dot is drawn inside it. */
+.carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: transparent;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.carousel-dot[aria-current="true"]::before {
+  background: var(--yellow);
+}
+
+.carousel-toggle {
+  min-width: 4rem;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.carousel-bar :focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero */
+.hero {
+  padding: 4rem 0;
+  text-align: center;
+  background:
+    radial-gradient(circle at 85% 3.25rem, var(--yellow) 0 2.5rem, transparent 2.6rem),
+    linear-gradient(180deg, #d6ebff 0%, #fff3d1 70%, var(--gold) 100%);
+}
+
+.hero h1 {
+  /* Keeps the heading clear of the sun shape on narrow screens. */
+  padding-top: 2rem;
+}
+
+.hero p {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  font-size: 1.15rem;
+}
+
+/* White on pink is only used at large, bold sizes. */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--white);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(0.9);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* Sections */
+.section {
+  padding: 3rem 0;
+}
+
+.section-tinted {
+  background: #eef6ff;
+}
+
+.room-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.12);
+}
+
+.room-art {
+  min-height: 11rem;
+  background:
+    radial-gradient(circle at 75% 30%, var(--yellow) 0 2rem, transparent 2.1rem),
+    linear-gradient(160deg, var(--blue) 0 55%, var(--gold) 55% 80%, var(--pink) 80%);
+}
+
+.room-body {
+  padding: 1.5rem;
+}
+
+.price strong {
+  font-size: 1.75rem;
+}
+
+.amenity-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amenity-list li {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--yellow);
+  font-weight: 600;
+}
+
+.amenity-list li:nth-child(even) {
+  background: var(--gold);
+}
+
+/* Booking form */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field label {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #5a6b8c;
+  border-radius: 0.5rem;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+}
+
+.field input,
+.field select {
+  height: 3rem;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.form-status:not(:empty),
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--yellow);
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  padding: 2.5rem 0;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* Tablet */
+@media (min-width: 40rem) {
+  :root {
+    --header-offset: 5rem;
+  }
+
+  .amenity-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop */
+@media (min-width: 64rem) {
+  .hero {
+    padding: 6rem 0;
+  }
+
+  .amenity-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .room-card {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+}
