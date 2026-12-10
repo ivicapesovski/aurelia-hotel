@@ -137,132 +137,70 @@ footer {
 /* Carousel */
 .carousel {
   position: relative;
+  height: clamp(18rem, 65vh, 36rem);
+  overflow: hidden;
+  container-type: size;
 }
 
-.carousel [hidden] {
-  display: none;
+/* The mask fades both ends of the row into the page. */
+.carousel-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  transition: opacity 0.5s;
 }
 
-.carousel-track {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  background: var(--navy);
+.carousel-tile {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: carousel-orbit linear infinite;
 }
 
-.carousel-track:focus-visible {
-  outline-offset: -3px;
-  outline-color: var(--yellow);
+.carousel-slice {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #eef6ff;
 }
 
-.carousel-slide {
-  flex: 0 0 100%;
-  height: clamp(14rem, 65vh, 38rem);
-  scroll-snap-align: start;
-  color: var(--white);
+.carousel-slice:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
 }
 
-.carousel-slide img {
-  display: block;
-  width: 100%;
+.carousel-slice:last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.carousel-slice img {
+  position: absolute;
+  top: 0;
+  max-width: none;
   height: 100%;
   object-fit: cover;
 }
 
-/* Keeps the subject in view when the photo is cropped on narrow screens. */
-.carousel-slide img.focus-right {
+/* Keeps the subject in view when the photo is cropped to the tile. */
+.carousel-slice img.focus-right {
   object-position: 70% center;
 }
 
-.carousel-button,
-.carousel-toggle,
-.carousel-dot {
-  border: 0;
-  cursor: pointer;
-}
-
-.carousel-button {
-  position: absolute;
-  top: 50%;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--navy);
-  font-size: 1.1rem;
-  transform: translateY(-50%);
-}
-
-.carousel-prev {
-  left: 0.75rem;
-}
-
-.carousel-next {
-  right: 0.75rem;
-}
-
-.carousel-bar {
+.carousel-toggle {
   position: absolute;
   bottom: 0.75rem;
   left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.25rem 0.75rem;
+  min-width: 5rem;
+  padding: 0.4rem 1rem;
+  border: 0;
   border-radius: 999px;
   background: rgba(15, 31, 61, 0.75);
-  transform: translateX(-50%);
-}
-
-.carousel-dots {
-  display: flex;
-}
-
-/* The button is a comfortable tap target; the visible dot is drawn inside it. */
-.carousel-dot {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  background: transparent;
-}
-
-.carousel-dot::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.carousel-dot[aria-current="true"]::before {
-  background: var(--yellow);
-}
-
-.carousel-toggle {
-  min-width: 4rem;
-  padding: 0.25rem 0;
-  background: transparent;
   color: var(--white);
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
-}
-
-.carousel-bar :focus-visible {
-  outline-color: var(--yellow);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    scroll-behavior: auto;
-  }
+  cursor: pointer;
+  transform: translateX(-50%);
 }
 
 /* Hero */
