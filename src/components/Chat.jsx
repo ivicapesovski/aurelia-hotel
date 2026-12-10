@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { askAssistant, isConfigured } from "../assistant.js";
+import ArrowButton from "./ArrowButton.jsx";
 
 const greeting = {
   type: "assistant",
@@ -92,12 +93,12 @@ export default function Chat() {
             value={input}
             onChange={(event) => setInput(event.target.value)}
           />
-          <button className="chat-send" type="submit" disabled={busy}>Send</button>
+          <ArrowButton className="arrow-button-small chat-send" type="submit" disabled={busy}>Send</ArrowButton>
         </form>
         <p className="chat-note">AI answers can be wrong. Messages are sent to OpenAI.</p>
       </section>
-      <button
-        className="chat-open"
+      <ArrowButton
+        className="arrow-button-small chat-open"
         type="button"
         aria-expanded={open}
         aria-controls="chat-panel"
@@ -106,7 +107,7 @@ export default function Chat() {
         onClick={() => setOpen(true)}
       >
         Chat with us
-      </button>
+      </ArrowButton>
     </div>
   );
 }

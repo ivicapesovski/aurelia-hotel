@@ -285,29 +285,147 @@ footer {
   font-size: 1.15rem;
 }
 
+/* Arrow fill button: on hover the arrow's circle grows to fill the whole button. */
 /* White on pink is only used at large, bold sizes. */
-.button {
-  display: inline-block;
-  padding: 0.75rem 1.75rem;
-  border: 0;
+.arrow-button {
+  --btn-bg: var(--pink);
+  --btn-text: var(--white);
+  --btn-fill: var(--white);
+  --btn-fill-text: var(--pink);
+  --circle: 2.75rem;
+  --circle-gap: 0.375rem;
+  --pad: 1.75rem;
+  --inset-y: calc((100% - var(--circle)) / 2);
+  --inset-left: calc(100% - var(--circle-gap) - var(--circle));
+  --ease: 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+  padding: 0 calc(var(--circle) + var(--circle-gap) + 1rem) 0 var(--pad);
+  overflow: hidden;
+  border: 1px solid var(--btn-bg);
   border-radius: 999px;
-  background: var(--pink);
-  color: var(--white);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.button:hover {
-  filter: brightness(0.9);
+.arrow-button-fill,
+.arrow-button-label,
+.arrow-button-icon {
+  position: absolute;
+  pointer-events: none;
 }
 
-.button:disabled {
+.arrow-button-fill {
+  inset: var(--inset-y) var(--circle-gap) var(--inset-y) var(--inset-left);
+  border-radius: 999px;
+  background: var(--btn-fill);
+  transition: inset var(--ease);
+}
+
+/* A second copy of the text, revealed in step with the fill. */
+.arrow-button-label {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: inherit;
+  color: var(--btn-fill-text);
+  clip-path: inset(var(--inset-y) var(--circle-gap) var(--inset-y) var(--inset-left) round 999px);
+  transition: clip-path var(--ease);
+}
+
+.arrow-button-icon {
+  top: 50%;
+  right: var(--circle-gap);
+  width: var(--circle);
+  height: var(--circle);
+  overflow: hidden;
+  border-radius: 50%;
+  color: var(--btn-fill-text);
+  transform: translateY(-50%);
+}
+
+.arrow-button-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  height: 45%;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--ease);
+}
+
+.arrow-button-icon .arrow-in {
+  transform: translateX(-120%) scale(0);
+}
+
+@media (hover: hover) {
+  .arrow-button:hover:not(:disabled) .arrow-button-fill {
+    inset: 0;
+  }
+
+  .arrow-button:hover:not(:disabled) .arrow-button-label {
+    clip-path: inset(0 round 999px);
+  }
+
+  .arrow-button:hover:not(:disabled) .arrow-in {
+    transform: none;
+  }
+
+  .arrow-button:hover:not(:disabled) .arrow-out {
+    transform: translateX(120%) scale(0);
+  }
+}
+
+/* Keyboard focus and taps get the same effect as hover. */
+.arrow-button:is(:focus-visible, :active):not(:disabled) .arrow-button-fill {
+  inset: 0;
+}
+
+.arrow-button:is(:focus-visible, :active):not(:disabled) .arrow-button-label {
+  clip-path: inset(0 round 999px);
+}
+
+.arrow-button:is(:focus-visible, :active):not(:disabled) .arrow-in {
+  transform: none;
+}
+
+.arrow-button:is(:focus-visible, :active):not(:disabled) .arrow-out {
+  transform: translateX(120%) scale(0);
+}
+
+.arrow-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  filter: none;
+}
+
+.arrow-button-small {
+  --circle: 2rem;
+  --circle-gap: 0.25rem;
+  --pad: 1.1rem;
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-button * {
+    transition: none !important;
+  }
 }
 
 /* Sections */
@@ -439,25 +557,22 @@ footer {
 }
 
 .chat-open,
-.chat-send,
+.chat-send {
+  --btn-bg: var(--navy);
+  --btn-fill: var(--yellow);
+  --btn-fill-text: var(--navy);
+}
+
+.chat-open {
+  border: 2px solid var(--yellow);
+  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.3);
+}
+
 .chat-close {
   border: 0;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-}
-
-.chat-open,
-.chat-send {
-  border-radius: 999px;
-  background: var(--navy);
-  color: var(--white);
-}
-
-.chat-open {
-  padding: 0.75rem 1.25rem;
-  border: 2px solid var(--yellow);
-  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.3);
 }
 
 .chat-panel {
@@ -543,12 +658,7 @@ footer {
   font: inherit;
 }
 
-.chat-send {
-  padding: 0.5rem 1rem;
-}
-
 .chat-send:disabled {
-  opacity: 0.5;
   cursor: wait;
 }
 

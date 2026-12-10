@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { rooms } from "../data/hotel.js";
+import ArrowButton from "./ArrowButton.jsx";
 
 function Field({ id, label, wide, children }) {
   return (
@@ -56,7 +57,7 @@ export default function BookingForm() {
             <textarea id="requests" name="requests" rows={4} />
           </Field>
           <div className="field-wide">
-            <button className="button" type="submit">Send request</button>
+            <ArrowButton type="submit">Send request</ArrowButton>
             <p className="form-status" role="status">{status}</p>
           </div>
         </form>
