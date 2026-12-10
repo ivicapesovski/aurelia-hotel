@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { askAssistant, OPENAI_API_KEY } from "../assistant.js";
+import { askAssistant, isConfigured } from "../assistant.js";
 
 const greeting = {
   type: "assistant",
@@ -39,20 +39,18 @@ export default function Chat() {
     const userMessage = { type: "user", text };
     setInput("");
 
-    if (!OPENAI_API_KEY) {
+    if (!isConfigured) {
       add(userMessage, { type: "error", text: "The assistant is not set up yet." });
-      console.warn("Add your OpenAI API key as VITE_OPENAI_API_KEY in .env.local.");
+      console.warn("Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.");
       return;
     }
 
     setBusy(true);
     add(userMessage, { type: "assistant", text: "Typing…" });
-    const question = { role: "user", content: text };
-
     try {
-      const reply = await askAssistant([...history.current, question]);
+      const reply = await askAssistant(history.current, text);
       // Saved only on success, so a failed question is not sent again.
-      history.current.push(question, { role: "assistant", content: reply });
+      history.current.push({ role: "user", content: text }, { role: "assistant", content: reply });
       replaceLast({ type: "assistant", text: reply });
     } catch (error) {
       console.error(error);

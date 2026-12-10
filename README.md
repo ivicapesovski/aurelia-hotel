@@ -13,7 +13,7 @@ npm run dev
 
 ## AI assistant
 
-Copy `.env.example` to `.env.local`, add your OpenAI API key and restart the dev server.
+The chat calls the `ask-openai` Supabase Edge Function, which holds the OpenAI API key.
 
-The key is included in the browser code. Do not deploy the site with a real key;
-route the requests through a server first.
+Copy `.env.example` to `.env.local`, add your Supabase project URL and publishable key,
+and restart the dev server.

@@ -1,8 +1,11 @@
 import { about, amenities, contact, rooms } from "./data/hotel.js";
 
-// Set in .env.local. It ends up in the browser code, so never deploy a real one.
-export const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
-const OPENAI_MODEL = "gpt-6-luna";
+// Set in .env.local. The publishable key is safe in browser code; the OpenAI key
+// stays in the Supabase function.
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const hotelInfo = [
   "About us",
@@ -17,38 +20,38 @@ const hotelInfo = [
   `Email: ${contact.email}`,
 ].join("\n");
 
-const systemMessage = {
-  role: "system",
-  content:
-    "You are the friendly assistant on the website of Aurelia Hotel. " +
-    "Answer briefly, in plain text, using only the hotel information below. " +
-    "If it does not cover the question, say you do not know and give the hotel's contact details. " +
-    "You cannot make or confirm bookings, and online booking is not available yet.\n\n" +
-    hotelInfo,
-};
+const instructions =
+  "You are the friendly assistant on the website of Aurelia Hotel. " +
+  "Answer briefly, in plain text, using only the hotel information below. " +
+  "If it does not cover the question, say you do not know and give the hotel's contact details. " +
+  "You cannot make or confirm bookings, and online booking is not available yet.\n\n" +
+  hotelInfo;
 
-export async function askAssistant(messages) {
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+// The function takes a single text field, so the instructions and the recent
+// conversation travel together with the new question.
+function buildPrompt(history, question) {
+  const conversation = history
+    .slice(-6)
+    .map(({ role, content }) => `${role === "user" ? "Guest" : "Assistant"}: ${content}`);
+  return [instructions, "", "Conversation:", ...conversation, `Guest: ${question}`, "Assistant:"].join("\n");
+}
+
+export async function askAssistant(history, question) {
+  const response = await fetch(`${SUPABASE_URL}/functions/v1/ask-openai`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${OPENAI_API_KEY}`,
+      apikey: SUPABASE_KEY,
     },
-    body: JSON.stringify({
-      model: OPENAI_MODEL,
-      messages: [systemMessage, ...messages],
-      reasoning_effort: "none",
-      max_completion_tokens: 500,
-    }),
+    body: JSON.stringify({ question: buildPrompt(history, question) }),
     signal: AbortSignal.timeout(30000),
   });
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error?.message || `Request failed with status ${response.status}`);
+    throw new Error(data.error || data.message || `Request failed with status ${response.status}`);
   }
-  const reply = data.choices?.[0]?.message?.content;
-  if (!reply) {
+  if (!data.answer) {
     throw new Error("The reply was empty");
   }
-  return reply;
+  return data.answer;
 }
