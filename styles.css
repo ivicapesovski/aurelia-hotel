@@ -411,7 +411,8 @@ footer {
 
 /* Footer */
 .site-footer {
-  padding: 2.5rem 0;
+  /* Extra space at the bottom so the chat button does not cover the details. */
+  padding: 2.5rem 0 5rem;
   background: var(--navy);
   color: var(--white);
 }
@@ -422,6 +423,148 @@ footer {
 
 .site-footer :focus-visible {
   outline-color: var(--yellow);
+}
+
+/* AI assistant */
+.chat {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 15;
+}
+
+.chat[hidden],
+.chat [hidden] {
+  display: none;
+}
+
+.chat-open,
+.chat-send,
+.chat-close {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-open,
+.chat-send {
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.chat-open {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--yellow);
+  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.3);
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, calc(100vw - 2rem));
+  height: min(30rem, calc(100vh - 2rem));
+  overflow: hidden;
+  border: 2px solid var(--navy);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.3);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 4px solid var(--gold);
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.chat-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.chat-message {
+  max-width: 85%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.chat-assistant {
+  align-self: flex-start;
+  background: #eef6ff;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.chat-error {
+  align-self: flex-start;
+  background: var(--yellow);
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #5a6b8c;
+  border-radius: 0.5rem;
+  color: var(--navy);
+  font: inherit;
+}
+
+.chat-send {
+  padding: 0.5rem 1rem;
+}
+
+.chat-send:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.chat-note {
+  margin: 0;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Tablet */
